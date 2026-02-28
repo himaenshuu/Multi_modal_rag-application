@@ -2,6 +2,19 @@
 
 A powerful, easy-to-use platform for question answering over documents, web pages, research papers, audio, and video files using Retrieval-Augmented Generation (RAG) with Google Gemini and Qdrant.
 
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    A[User Query] --> B[API Layer - FastAPI]
+    B --> C[Document Preprocessing]
+    C --> D[Embedding Generator]
+    D --> E[Vector Store - Qdrant]
+    E --> F[Retriever]
+    F --> G[LLM - Gemini]
+    G --> H[Context-Aware Response]
+```
+
 ## Features
 - **PDF, URL, and Research Paper (Grobid) ingestion**
 - **Audio and Video Q&A** (automatic transcription and semantic search)
@@ -93,3 +106,4 @@ my app/
 
 ## License
 MIT License 
+
