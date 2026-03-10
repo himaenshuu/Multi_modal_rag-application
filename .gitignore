@@ -1,54 +1,47 @@
-# Byte-compiled / optimized / DLL files
+# Node & Next.js
+node_modules/
+.next/
+.turbo/
+dist/
+coverage/
+
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-
-# Distribution / packaging
+*.pyo
+*.pyd
 .Python
 env/
-build/
+venv/
+.venv/
 develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
+build/
 *.egg-info/
 .installed.cfg
 *.egg
 
-# Pyre type checker
-.pyre/
-
-# Streamlit
-.streamlit/config.toml
-
-# Qdrant local data
+# Databases & Storage
+*.sqlite
+*.sqlite3
+*.db
 qdrant_storage/
+pgdata/
 
-# Audio/Video temp files
-temp_*.mp3
-temp_*.wav
-temp_*.mp4
-temp_*.avi
-temp_*.mov
-
-# PDF temp files
-temp_*.pdf
-
-# dotenv
+# Environment & Secrets
 .env
+.env.local
+.env.production
+*.pem
+*.key
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# Misc
+# Temporary files
+output/
+temp_*
 *.log
 *.bak
-*.swp 
+*.swp
+.DS_Store
+Thumbs.db
+.agents/
+implementation_plan.md

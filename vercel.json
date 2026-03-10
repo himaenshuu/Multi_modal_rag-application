@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npx turbo run build --filter=@vortex/web...",
+  "installCommand": "npm install",
+  "outputDirectory": "apps/web/.next"
+}

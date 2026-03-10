@@ -1,0 +1,26 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Create non-root user for security sandboxing
+RUN useradd -m -u 1000 vortexuser && \
+    mkdir -p /tmp/vortex_uploads && \
+    chown -R vortexuser:vortexuser /app /tmp/vortex_uploads
+
+USER vortexuser
+
+CMD ["celery", "-A", "core.celery_app.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
